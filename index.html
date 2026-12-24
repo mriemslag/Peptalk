@@ -53,6 +53,12 @@
 .inst .x{position:absolute;top:8px;right:10px;background:none;border:0;color:#F4F4F4;font-size:22px;line-height:1;cursor:pointer}
 .inst .ib{margin-top:10px;width:100%;padding:12px;background:#3DDC84;color:#111;border:0;font:700 15px "IBM Plex Mono",monospace;text-transform:uppercase;cursor:pointer}
 .ico{display:inline-block;width:18px;height:18px;vertical-align:-3px}
+.inst{margin:16px 16px 0;padding:14px 16px;background:#111;color:#F4F4F4;font-size:14px;line-height:1.45;position:relative}
+.inst h3{font-family:Anton,sans-serif;font-weight:400;font-size:22px;letter-spacing:.02em;text-transform:uppercase;margin:0 26px 8px 0;color:#F2C744}
+.inst ol{margin:0;padding-left:20px}.inst li{margin:4px 0}.inst b{color:#fff}
+.inst .x{position:absolute;top:8px;right:10px;background:none;border:0;color:#F4F4F4;font-size:22px;line-height:1;cursor:pointer}
+.inst .ib{margin-top:10px;width:100%;padding:12px;background:#3DDC84;color:#111;border:0;font:700 15px "IBM Plex Mono",monospace;text-transform:uppercase;cursor:pointer}
+.ico{display:inline-block;width:18px;height:18px;vertical-align:-3px}
 </style>
 <style>
 :root{color-scheme:light dark;
@@ -145,6 +151,7 @@ input[type=text]{flex:1;font-size:16px;padding:12px;border:1.5px solid var(--lin
 .li q{quotes:none;font-family:var(--an);font-size:22px;line-height:1.1;text-transform:uppercase;display:block}
 .li small{display:block;font-size:12px;color:var(--muted);margin-top:4px}
 .kc{margin-top:30px}
+.back.top{margin:0 0 10px}
 footer{margin-top:28px;font-size:12px;color:var(--muted);border-top:1.5px solid var(--line);padding-top:10px}
 footer p{margin:0 0 6px}
 footer summary{cursor:pointer;font-size:13px;color:var(--ink,#111);text-decoration:underline;text-underline-offset:3px;padding:4px 0;list-style:none}
@@ -190,6 +197,7 @@ footer details[open] summary{margin-bottom:8px}
   </section>
 
   <section id="res" hidden>
+    <button class="back top" type="button" id="backTop">‹ Terug naar begin</button>
     <article class="shot" id="shot" aria-live="polite">
       <div class="rule"><span id="crate"></span><span>Pep talk</span></div>
       <p class="mom" id="mom"></p>
@@ -366,6 +374,7 @@ function renderSaved(){
 }
 $("again").addEventListener("click",()=>cur&&go(cur.m,cur.own));
 $("back").addEventListener("click",()=>{ctl?.abort(); renderHome(); show("home");});
+$("backTop").addEventListener("click",()=>{ctl?.abort(); renderHome(); show("home");});
 $("back2").addEventListener("click",()=>{renderHome(); show("home");});
 $("toSaved").addEventListener("click",()=>{renderSaved(); show("saved");});
 $("fav").addEventListener("click",()=>{ if(!cur) return; const id=cur.d.id, i=S.saved.indexOf(id); if(i>=0) S.saved.splice(i,1); else S.saved.push(id); save();
