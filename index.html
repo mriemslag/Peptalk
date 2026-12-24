@@ -71,6 +71,12 @@
 .inst .x{position:absolute;top:8px;right:10px;background:none;border:0;color:#F4F4F4;font-size:22px;line-height:1;cursor:pointer}
 .inst .ib{margin-top:10px;width:100%;padding:12px;background:#3DDC84;color:#111;border:0;font:700 15px "IBM Plex Mono",monospace;text-transform:uppercase;cursor:pointer}
 .ico{display:inline-block;width:18px;height:18px;vertical-align:-3px}
+.inst{margin:16px 16px 0;padding:14px 16px;background:#111;color:#F4F4F4;font-size:14px;line-height:1.45;position:relative}
+.inst h3{font-family:Anton,sans-serif;font-weight:400;font-size:22px;letter-spacing:.02em;text-transform:uppercase;margin:0 26px 8px 0;color:#F2C744}
+.inst ol{margin:0;padding-left:20px}.inst li{margin:4px 0}.inst b{color:#fff}
+.inst .x{position:absolute;top:8px;right:10px;background:none;border:0;color:#F4F4F4;font-size:22px;line-height:1;cursor:pointer}
+.inst .ib{margin-top:10px;width:100%;padding:12px;background:#3DDC84;color:#111;border:0;font:700 15px "IBM Plex Mono",monospace;text-transform:uppercase;cursor:pointer}
+.ico{display:inline-block;width:18px;height:18px;vertical-align:-3px}
 </style>
 <style>
 :root{color-scheme:light dark;
@@ -163,6 +169,14 @@ input[type=text]{flex:1;font-size:16px;padding:12px;border:1.5px solid var(--lin
 .li q{quotes:none;font-family:var(--an);font-size:22px;line-height:1.1;text-transform:uppercase;display:block}
 .li small{display:block;font-size:12px;color:var(--muted);margin-top:4px}
 .kc{margin-top:30px}
+.shot.dk{font-weight:700}
+.shot.dk .rule{border-color:var(--fg)}
+.shot.dk .talk{background:var(--fg);color:var(--cc);border-color:var(--fg)}
+.shot.dk .talk p.wait{color:inherit;opacity:.7}
+.shot.dk .act span{color:inherit;opacity:.75}
+.shot.dk .btn{background:var(--fg);color:var(--cc);border-color:var(--fg)}
+.shot.dk .btn.g{background:transparent;color:var(--fg)}
+.shot.dk .hart{color:var(--fg)}
 .yt{display:block;text-align:center;text-decoration:none;margin-top:14px;line-height:20px}
 .shot.b .yt,.shot.lt .yt{background:#F4F4F4;color:#111}
 .back.top{margin:0 0 10px}
@@ -260,6 +274,7 @@ const DATA=[{"id": "A20", "n": 20, "l": "A", "q": "Boeken is gaan.", "c": 1, "a"
 <script>
 {
 const $=id=>document.getElementById(id);
+const CRL={2:"#638E9C",3:"#6A7DF8",7:"#A7825E",8:"#D86166",9:"#9175DA"};
 const CR={1:["Inner","#D4A24C"],2:["Outer","#4A7C8C"],3:["Dutch","#2440F5"],4:["Sports","#2FA84F"],5:["Deals","#12A4B4"],6:["Build","#F28C28"],7:["Invest","#8B5A2B"],8:["Short","#C81D25"],9:["Value","#8C6FD8"],10:["Next Gen","#E08A2E"],11:["Secret","#F2C744"]};
 const MOM=[
  {id:"TEGEN",t:"Het zit tegen",fb:"Dit is een slechte dag, geen slecht leven. Je hebt eerder dingen omgedraaid.",acts:["Schrijf op wat je vandaag wél in de hand hebt.","Doe tien minuten iets wat altijd lukt.","Loop een blokje om, zonder telefoon."]},
@@ -340,8 +355,11 @@ async function go(m,own,forced){
   ctl?.abort(); const d=forced||pick(m); cur={m,own:own||null,d};
   const [cn,cc]=CR[d.c]||["",""]; const sh=$("shot");
   sh.classList.toggle("b",d.l==="B"); sh.style.setProperty("--cc",cc);
-  const lt=d.l!=="B"&&lum(cc)<.34; sh.classList.toggle("lt",lt);
-  if(d.l!=="B") sh.style.setProperty("--fg", lt?"#F4F4F4":"#111111"); else sh.style.removeProperty("--fg");
+  const dk=d.l!=="B"; sh.classList.toggle("dk",dk); sh.classList.remove("lt");
+  if(dk){ const memes=d.m==="MEMES", muz=d.m==="MUZIEK";
+    sh.style.setProperty("--cc", memes?"#FBFAF6":"#151515");
+    sh.style.setProperty("--fg", memes?"#2440F5":muz?"#F869B3":(CRL[d.c]||cc)); }
+  else { sh.style.setProperty("--cc",cc); sh.style.removeProperty("--fg"); }
   $("crate").textContent=`Crate ${String(d.c).padStart(2,"0")}, ${cn}`;
   $("mom").textContent=own?`Jij: ${own}`:m.t;
   $("q").textContent=d.q; $("q").classList.toggle("l",d.q.length>110);
