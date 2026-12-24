@@ -77,14 +77,20 @@
 .inst .x{position:absolute;top:8px;right:10px;background:none;border:0;color:#F4F4F4;font-size:22px;line-height:1;cursor:pointer}
 .inst .ib{margin-top:10px;width:100%;padding:12px;background:#3DDC84;color:#111;border:0;font:700 15px "IBM Plex Mono",monospace;text-transform:uppercase;cursor:pointer}
 .ico{display:inline-block;width:18px;height:18px;vertical-align:-3px}
+.inst{margin:16px 16px 0;padding:14px 16px;background:#111;color:#F4F4F4;font-size:14px;line-height:1.45;position:relative}
+.inst h3{font-family:Anton,sans-serif;font-weight:400;font-size:22px;letter-spacing:.02em;text-transform:uppercase;margin:0 26px 8px 0;color:#F2C744}
+.inst ol{margin:0;padding-left:20px}.inst li{margin:4px 0}.inst b{color:#fff}
+.inst .x{position:absolute;top:8px;right:10px;background:none;border:0;color:#F4F4F4;font-size:22px;line-height:1;cursor:pointer}
+.inst .ib{margin-top:10px;width:100%;padding:12px;background:#3DDC84;color:#111;border:0;font:700 15px "IBM Plex Mono",monospace;text-transform:uppercase;cursor:pointer}
+.ico{display:inline-block;width:18px;height:18px;vertical-align:-3px}
 </style>
 <style>
-:root{color-scheme:light dark;
+:root{color-scheme:dark;
   --bg:light-dark(#F2EEE6,#111111);--paper:light-dark(#FBF9F4,#1B1B1A);--ink:light-dark(#111111,#F2EEE6);
   --line:light-dark(#111111,#F2EEE6);--soft:light-dark(#D8D2C6,#33312D);--muted:light-dark(#3A3833,#BDB7AA);
   --blue:#0066FF;--orange:#EE962E;--pink:#F869B3;--yellow:#F2C744;--green:#3DDC84;--vinyl:#151515;
   --an:"Anton","Impact","Arial Narrow",sans-serif;--mo:"IBM Plex Mono",ui-monospace,Menlo,monospace}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-theme]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--mo);overflow-x:clip;
@@ -187,7 +193,7 @@ footer summary::-webkit-details-marker{display:none}
 footer details[open] summary{margin-bottom:8px}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-.dag{display:block;width:100%;text-align:left;background:none;color:#111;border:0;border-left:4px solid var(--yellow);padding:4px 0 4px 12px;margin:26px 0 6px;cursor:pointer;font:inherit}
+.dag{display:block;width:100%;text-align:left;background:none;color:inherit;border:0;border-left:4px solid var(--yellow);padding:4px 0 4px 12px;margin:26px 0 6px;cursor:pointer;font:inherit}
 .dag .dk{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.04em;margin-bottom:3px;color:var(--muted)}
 .dag .dq{display:block;font-family:var(--an);font-size:17px;line-height:1.15;text-transform:uppercase}
 .dag .da{display:block;font-size:12px;margin-top:3px;color:var(--muted)}
@@ -220,11 +226,11 @@ footer details[open] summary{margin-bottom:8px}
     <button class="dag" type="button" id="dag"><span class="dk">Quote van de dag, <span id="dagd"></span></span><span class="dq" id="dagq"></span><span class="da" id="daga"></span></button>
     <form id="own" autocomplete="off">
       <label for="ownText" hidden>Zeg het zelf</label>
-      <input id="ownText" type="text" placeholder="Of zeg het zelf: morgen dat lastige gesprek">
+      <input id="ownText" type="text" placeholder="Boeknummer (#1449) of zeg het zelf">
       <button class="btn" type="submit">Go</button>
     </form>
     <p class="note" id="ownNote" hidden></p>
-    <div class="row"><button class="btn g" type="button" id="toSaved">Bewaard (<span id="sc">0</span>)</button></div>
+    <div class="row"><button class="btn g" type="button" id="toSaved">Favorieten (<span id="sc">0</span>)</button></div>
   </section>
 
   <section id="res" hidden>
@@ -257,14 +263,14 @@ footer details[open] summary{margin-bottom:8px}
   </section>
 
   <section id="saved" hidden>
-    <h2>Bewaard</h2>
+    <h2>Favorieten</h2>
     <div class="list" id="list"></div>
     <button class="back" type="button" id="back2">Terug</button>
   </section>
 
   <footer><details><summary>Over deze app en installeren</summary>
     <p>Elke quote staat in Alles is een remix (eerste persing, december 2026) of in lijst B, de bonus tracks. Het nummer is het nummer in het boek; B-nummers zijn bonus tracks. ♥ is een favoriet van Menno.</p>
-    <p>De selectie is gemaakt met Claude: uit 2.259 quotes de 295 die opbeuren, plus 107 voor kant C, uit de kratten finance, beleggen, short en value, en 51 muziek- en memequotes voor kant D. De knop bij kant D opent dezelfde link als de QR-code in het boek. Bij elke quote hoort een pep talk en één ding om nu te doen. Werkt ook zonder internet. Wat je bewaart, blijft op dit toestel.</p>
+    <p>De selectie is gemaakt met Claude: uit 2.259 quotes de 295 die opbeuren, plus 107 voor kant C, uit de kratten finance, beleggen, short en value, en 51 muziek- en memequotes voor kant D. De knop bij kant D opent dezelfde link als de QR-code in het boek. Typ je een boeknummer, dan krijg je die quote als hij in de app zit. Ben je ingelogd bij Claude, dan schrijft Claude de pep talk ter plekke. Anders krijg je de pep talk die erbij hoort. Je favorieten blijven op dit toestel.</p>
     <p>Op je beginscherm: iPhone, deelknop in Safari en Zet op beginscherm. Android, menu in Chrome en Toevoegen aan startscherm.</p>
   </details></footer>
 </div>
@@ -311,7 +317,7 @@ function renderHome(){
     const no=document.createElement("span"); no.className="no"; no.textContent=i<6?"A"+(i+1):i<12?"B"+(i-5):i<16?"C"+(i-11):"D"+(i-15);
     const tt=document.createElement("span"); tt.className="tt"; tt.textContent=m.t;
     const ct=document.createElement("span"); ct.className="ct"; ct.textContent=pool(m).length;
-    b.append(no,tt,ct); b.addEventListener("click",()=>{hist=[]; go(m);}); li.append(b); (i<12?ol:i<16?oc:od).append(li);
+    b.append(no,tt); b.addEventListener("click",()=>{hist=[]; go(m);}); li.append(b); (i<12?ol:i<16?oc:od).append(li);
   });
   $("sc").textContent=S.saved.length; hist=[];
 }
@@ -320,7 +326,7 @@ function show(v){ for(const s of ["home","res","saved"]) $(s).hidden=s!==v; wind
 function pick(m){
   const p=pool(m); let seen=new Set(S.seen[m.id]||[]); let c=p.filter(d=>!seen.has(d.id));
   if(!c.length){S.seen[m.id]=[]; c=p;}
-  const w=c.map(d=>(d.top?3:1)+(d.f?1:0)); let r=Math.random()*w.reduce((a,b)=>a+b,0), i=0;
+  const w=c.map(d=>((d.top?3:1)+(d.f?1:0))*(m.id==="VERRAS"&&(d.m==="MEMES"||d.m==="MUZIEK")?.25:1)); let r=Math.random()*w.reduce((a,b)=>a+b,0), i=0;
   for(;i<c.length;i++){ r-=w[i]; if(r<=0) break; }
   const d=c[Math.min(i,c.length-1)]; (S.seen[m.id]||=[]).push(d.id); save(); return d;
 }
@@ -368,7 +374,7 @@ async function go(m,own,forced){
   $("who").textContent=d.a?d.a+".":""; $("herk").textContent=d.h; $("herk").hidden=!d.h;
   $("tl").textContent=d.t; $("tl").hidden=!d.t; $("dash").hidden=!d.t;
   const fav=S.saved.includes(d.id); $("fav").setAttribute("aria-pressed",String(fav)); $("fav").textContent=fav?"♥":"♡";
-  const yt=$("yt"); yt.hidden=!(d.u||d.yt); if(d.u){ yt.href=d.u; yt.textContent=d.m==="MEMES"?"▶ Kijk, zoals de QR in het boek":"▶ Luister, zoals de QR in het boek"; } else if(d.yt){ yt.href="https://www.youtube.com/results?search_query="+encodeURIComponent(d.yt); yt.textContent="▶ Zoek op YouTube"; }
+  const yt=$("yt"); yt.hidden=!(d.u||d.yt); if(d.u){ yt.href=d.u; const pf=[["tiktok","TikTok"],["instagram","Instagram"],["dumpert","Dumpert"],["soundcloud","SoundCloud"],["mixcloud","Mixcloud"],["youtu","YouTube"],["1drv","OneDrive"]].find(([k])=>d.u.includes(k)); yt.textContent=(d.m==="MEMES"?"▶ Kijk":"▶ Luister")+(pf?" op "+pf[1]:"")+", zoals de QR in het boek"; } else if(d.yt){ yt.href="https://www.youtube.com/results?search_query="+encodeURIComponent(d.yt); yt.textContent="▶ Zoek op YouTube"; }
   $("prev").hidden=!hist.length;
   $("err").hidden=true; show("res");
   const fa=m.acts[Math.floor(Math.random()*m.acts.length)];
@@ -406,7 +412,7 @@ ${list}`,{modelTier:"default"});
 }
 function renderSaved(){
   const L=$("list"); L.replaceChildren();
-  if(!S.saved.length){ const p=document.createElement("p"); p.className="note"; p.textContent="Nog niets bewaard. Tik op het hartje bij een quote die je wilt houden."; L.append(p); return; }
+  if(!S.saved.length){ const p=document.createElement("p"); p.className="note"; p.textContent="Nog geen favorieten. Tik op het hartje bij een quote die je wilt houden."; L.append(p); return; }
   [...S.saved].reverse().forEach(id=>{ const d=BY.get(id); if(!d) return;
     const r=document.createElement("div"); r.className="li"; const i=document.createElement("i"); i.style.background=(CR[d.c]||[])[1]||"#111";
     const b=document.createElement("div"); const q=document.createElement("q"); q.textContent=d.q;
@@ -421,7 +427,13 @@ $("back2").addEventListener("click",()=>{renderHome(); show("home");});
 $("toSaved").addEventListener("click",()=>{renderSaved(); show("saved");});
 $("fav").addEventListener("click",()=>{ if(!cur) return; const id=cur.d.id, i=S.saved.indexOf(id); if(i>=0) S.saved.splice(i,1); else S.saved.push(id); save();
   const on=S.saved.includes(id); $("fav").setAttribute("aria-pressed",String(on)); $("fav").textContent=on?"♥":"♡"; });
-$("own").addEventListener("submit",e=>{e.preventDefault(); const t=$("ownText").value.trim(); if(t){ $("ownText").value=""; goOwn(t);} });
+function byNr(t){ const m=t.match(/^(?:nr\.?\s*)?([#bB])?\s*(\d{1,4})$/); if(!m) return undefined;
+  const B=(m[1]||"").toUpperCase()==="B", n=+m[2]; return DATA.find(d=>d.n===n&&(d.l==="B")===B)||null; }
+$("own").addEventListener("submit",e=>{e.preventDefault(); const t=$("ownText").value.trim(); if(!t) return;
+  const f=byNr(t);
+  if(f===null){ const nt=$("ownNote"); nt.textContent=`${/^\d/.test(t)?"#"+t:t} zit niet in de app. De app heeft een selectie van ${DATA.length} quotes die opbeuren; de rest staat alleen in het boek.`; nt.hidden=false; return; }
+  $("ownNote").hidden=true; $("ownText").value="";
+  if(f){ hist=[]; go(MM.get(f.m)||MM.get("VERRAS"),null,f); } else goOwn(t); });
 addEventListener("claude:export",e=>e.detail.setRows("#tracks",DATA.map(d=>({Nummer:d.l==="B"?"B"+d.n:"#"+d.n,Moment:MM.get(d.m)?.t||d.m,Quote:d.q,Auteur:d.a,Toelichting:d.t}))));
 function dagQuote(){
   const L=DATA.filter(d=>d.top||d.f), dt=new Date(), k=dt.getFullYear()*1000+Math.floor((dt-new Date(dt.getFullYear(),0,0))/864e5);
@@ -431,9 +443,31 @@ function dagQuote(){
   $("dagq").textContent=d.q; $("daga").textContent=[d.a,d.l==="B"?"bonus track B"+d.n:"#"+d.n+(d.pg?", p. "+d.pg:"")].filter(Boolean).join(" · ");
   $("dag").onclick=()=>go(MM.get(d.m)||MOM[0],null,d);
 }
+window.cardFile=cardFile; async function cardFile(d){
+  const W=1080,H=1350,c=document.createElement("canvas"); c.width=W; c.height=H; const x=c.getContext("2d");
+  try{ await Promise.all([document.fonts.load('80px "Anton"'),document.fonts.load('700 30px "IBM Plex Mono"')]); }catch(e){}
+  const st=getComputedStyle($("shot")), bg=st.getPropertyValue("--cc").trim()||"#151515", fg=st.color||"#F4F4F4";
+  const B=d.l==="B"; x.fillStyle=B?"#151515":bg; x.fillRect(0,0,W,H); x.fillStyle=B?"#F4F4F4":fg; x.strokeStyle=x.fillStyle;
+  const P=80, mono=s=>`700 ${s}px "IBM Plex Mono", monospace`;
+  x.font=mono(28); x.textBaseline="alphabetic";
+  const [cn]=CR[d.c]||[""]; x.fillText(`CRATE ${String(d.c).padStart(2,"0")}, ${cn.toUpperCase()}`,P,P+20);
+  const r="PEP TALK"; x.fillText(r,W-P-x.measureText(r).width,P+20); x.lineWidth=3; x.beginPath(); x.moveTo(P,P+44); x.lineTo(W-P,P+44); x.stroke();
+  const q=d.q.toUpperCase(); let fs=150, lines;
+  const wrap=(t,f)=>{ x.font=`${f}px "Anton", Impact, sans-serif`; const out=[]; let l=""; for(const w of t.split(/\s+/)){ const tr=l?l+" "+w:w; if(x.measureText(tr).width>W-2*P&&l){ out.push(l); l=w; } else l=tr; } if(l) out.push(l); return out; };
+  while(true){ lines=wrap(q,fs); if(lines.length*fs*1.02<=720||fs<=56) break; fs-=6; }
+  let y=P+120+fs*.9; for(const l of lines){ x.fillText(l,P,y); y+=fs*1.02; }
+  y+=30; x.font=mono(34); x.fillText(d.l==="B"?"Bonus track B"+d.n:"#"+d.n+(d.pg?", boek p. "+d.pg:""),P,y);
+  if(d.a){ y+=56; x.fillText(d.a+".",P,y); }
+  x.font=mono(28); x.fillText("ALLES IS EEN REMIX",P,H-P-40); x.fillText("mriemslag.github.io/Peptalk",P,H-P);
+  const vx=W-P-150, vy=H-P-80; x.fillStyle="#0E0E0E"; x.beginPath(); x.arc(vx,vy,140,0,7); x.fill(); x.strokeStyle="#2A2A2A"; x.lineWidth=2;
+  for(let k=60;k<138;k+=10){ x.beginPath(); x.arc(vx,vy,k,0,7); x.stroke(); }
+  x.fillStyle="#3DDC84"; x.beginPath(); x.arc(vx,vy,50,0,7); x.fill(); x.fillStyle="#F2C744"; x.beginPath(); x.arc(vx+105,vy-105,44,0,7); x.fill();
+  x.fillStyle="#111"; x.font='44px "Anton", Impact, sans-serif'; const t5="50"; x.fillText(t5,vx+105-x.measureText(t5).width/2,vy-88);
+  const blob=await new Promise(r=>c.toBlob(r,"image/png")); return blob?new File([blob],"peptalk.png",{type:"image/png"}):null; }
 $("share").addEventListener("click",async()=>{ if(!cur) return; const d=cur.d;
   const url=location.hostname.endsWith("github.io")?location.origin+location.pathname:"https://mriemslag.github.io/Peptalk/";
   const txt=`"${d.q}"${d.a?" ("+d.a+")":""}\n\nUit Alles is een remix, ${d.l==="B"?"bonus track B"+d.n:"#"+d.n+(d.pg?", p. "+d.pg:"")}. Haal je eigen pep talk:`;
+  try{ const f=await cardFile(d); if(f&&navigator.canShare&&navigator.canShare({files:[f]})){ await navigator.share({files:[f],text:txt+" "+url}); return; } }catch(e){ if(e.name==="AbortError") return; }
   try{ if(navigator.share){ await navigator.share({text:txt,url}); return; } }catch(e){ if(e.name==="AbortError") return; }
   location.href="https://wa.me/?text="+encodeURIComponent(txt+" "+url);
 });
