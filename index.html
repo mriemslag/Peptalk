@@ -41,6 +41,12 @@
 .inst .x{position:absolute;top:8px;right:10px;background:none;border:0;color:#F4F4F4;font-size:22px;line-height:1;cursor:pointer}
 .inst .ib{margin-top:10px;width:100%;padding:12px;background:#3DDC84;color:#111;border:0;font:700 15px "IBM Plex Mono",monospace;text-transform:uppercase;cursor:pointer}
 .ico{display:inline-block;width:18px;height:18px;vertical-align:-3px}
+.inst{margin:16px 16px 0;padding:14px 16px;background:#111;color:#F4F4F4;font-size:14px;line-height:1.45;position:relative}
+.inst h3{font-family:Anton,sans-serif;font-weight:400;font-size:22px;letter-spacing:.02em;text-transform:uppercase;margin:0 26px 8px 0;color:#F2C744}
+.inst ol{margin:0;padding-left:20px}.inst li{margin:4px 0}.inst b{color:#fff}
+.inst .x{position:absolute;top:8px;right:10px;background:none;border:0;color:#F4F4F4;font-size:22px;line-height:1;cursor:pointer}
+.inst .ib{margin-top:10px;width:100%;padding:12px;background:#3DDC84;color:#111;border:0;font:700 15px "IBM Plex Mono",monospace;text-transform:uppercase;cursor:pointer}
+.ico{display:inline-block;width:18px;height:18px;vertical-align:-3px}
 </style>
 <style>
 :root{color-scheme:light dark;
@@ -132,6 +138,7 @@ input[type=text]{flex:1;font-size:16px;padding:12px;border:1.5px solid var(--lin
 .li i{width:12px;height:12px;margin-top:8px}
 .li q{quotes:none;font-family:var(--an);font-size:22px;line-height:1.1;text-transform:uppercase;display:block}
 .li small{display:block;font-size:12px;color:var(--muted);margin-top:4px}
+.kc{margin-top:30px}
 footer{margin-top:28px;font-size:12px;color:var(--muted);border-top:1.5px solid var(--line);padding-top:10px}
 footer p{margin:0 0 6px}
 footer summary{cursor:pointer;font-size:13px;color:var(--ink,#111);text-decoration:underline;text-underline-offset:3px;padding:4px 0;list-style:none}
@@ -164,6 +171,9 @@ footer details[open] summary{margin-bottom:8px}
     <h2>Waar zit je doorheen?</h2>
     <p class="hint">Kies een track. Je krijgt een quote uit het boek en een korte pep talk.</p>
     <ol class="tracks" id="tracks"></ol>
+    <h2 class="kc">Kant C</h2>
+    <p class="hint">Uit de kratten finance, beleggen, short en value. Geen troost, wel scherpte.</p>
+    <ol class="tracks" id="tracksC"></ol>
     <form id="own" autocomplete="off">
       <label for="ownText" hidden>Zeg het zelf</label>
       <input id="ownText" type="text" placeholder="Of zeg het zelf: morgen dat lastige gesprek">
@@ -245,13 +255,13 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 
 $("cnt").textContent=DATA.length;
 function renderHome(){
-  const ol=$("tracks"); ol.replaceChildren();
+  const ol=$("tracks"), oc=$("tracksC"); ol.replaceChildren(); oc.replaceChildren();
   MOM.forEach((m,i)=>{
     const li=document.createElement("li"), b=document.createElement("button"); b.type="button";
     const no=document.createElement("span"); no.className="no"; no.textContent=i<6?"A"+(i+1):i<12?"B"+(i-5):"C"+(i-11);
     const tt=document.createElement("span"); tt.className="tt"; tt.textContent=m.t;
     const ct=document.createElement("span"); ct.className="ct"; ct.textContent=pool(m).length;
-    b.append(no,tt,ct); b.addEventListener("click",()=>go(m)); li.append(b); ol.append(li);
+    b.append(no,tt,ct); b.addEventListener("click",()=>go(m)); li.append(b); (i<12?ol:oc).append(li);
   });
   $("sc").textContent=S.saved.length;
 }
