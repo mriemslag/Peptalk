@@ -47,6 +47,12 @@
 .inst .x{position:absolute;top:8px;right:10px;background:none;border:0;color:#F4F4F4;font-size:22px;line-height:1;cursor:pointer}
 .inst .ib{margin-top:10px;width:100%;padding:12px;background:#3DDC84;color:#111;border:0;font:700 15px "IBM Plex Mono",monospace;text-transform:uppercase;cursor:pointer}
 .ico{display:inline-block;width:18px;height:18px;vertical-align:-3px}
+.inst{margin:16px 16px 0;padding:14px 16px;background:#111;color:#F4F4F4;font-size:14px;line-height:1.45;position:relative}
+.inst h3{font-family:Anton,sans-serif;font-weight:400;font-size:22px;letter-spacing:.02em;text-transform:uppercase;margin:0 26px 8px 0;color:#F2C744}
+.inst ol{margin:0;padding-left:20px}.inst li{margin:4px 0}.inst b{color:#fff}
+.inst .x{position:absolute;top:8px;right:10px;background:none;border:0;color:#F4F4F4;font-size:22px;line-height:1;cursor:pointer}
+.inst .ib{margin-top:10px;width:100%;padding:12px;background:#3DDC84;color:#111;border:0;font:700 15px "IBM Plex Mono",monospace;text-transform:uppercase;cursor:pointer}
+.ico{display:inline-block;width:18px;height:18px;vertical-align:-3px}
 </style>
 <style>
 :root{color-scheme:light dark;
@@ -146,10 +152,10 @@ footer summary::-webkit-details-marker{display:none}
 footer details[open] summary{margin-bottom:8px}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-.dag{display:block;width:100%;text-align:left;background:var(--yellow);color:#111;border:0;padding:14px 16px;margin:0 0 22px;cursor:pointer;font:inherit}
-.dag .dk{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px}
-.dag .dq{display:block;font-family:var(--an);font-size:26px;line-height:1.1;text-transform:uppercase}
-.dag .da{display:block;font-size:13px;margin-top:6px}
+.dag{display:block;width:100%;text-align:left;background:none;color:#111;border:0;border-left:4px solid var(--yellow);padding:4px 0 4px 12px;margin:26px 0 6px;cursor:pointer;font:inherit}
+.dag .dk{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.04em;margin-bottom:3px;color:var(--muted)}
+.dag .dq{display:block;font-family:var(--an);font-size:17px;line-height:1.15;text-transform:uppercase}
+.dag .da{display:block;font-size:12px;margin-top:3px;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -167,13 +173,13 @@ footer details[open] summary{margin-bottom:8px}
 
 <div class="inst" id="inst" hidden><button class="x" id="instx" aria-label="Sluiten">&times;</button><h3>Zet hem op je telefoon</h3><div id="instb"></div></div>
   <section id="home">
-    <button class="dag" type="button" id="dag"><span class="dk">Quote van de dag, <span id="dagd"></span></span><span class="dq" id="dagq"></span><span class="da" id="daga"></span></button>
     <h2>Waar zit je doorheen?</h2>
     <p class="hint">Kies een track. Je krijgt een quote uit het boek en een korte pep talk.</p>
     <ol class="tracks" id="tracks"></ol>
     <h2 class="kc">Kant C</h2>
     <p class="hint">Uit de kratten finance, beleggen, short en value. Geen troost, wel scherpte.</p>
     <ol class="tracks" id="tracksC"></ol>
+    <button class="dag" type="button" id="dag"><span class="dk">Quote van de dag, <span id="dagd"></span></span><span class="dq" id="dagq"></span><span class="da" id="daga"></span></button>
     <form id="own" autocomplete="off">
       <label for="ownText" hidden>Zeg het zelf</label>
       <input id="ownText" type="text" placeholder="Of zeg het zelf: morgen dat lastige gesprek">
