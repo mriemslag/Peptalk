@@ -29,6 +29,12 @@
 .inst .x{position:absolute;top:8px;right:10px;background:none;border:0;color:#F4F4F4;font-size:22px;line-height:1;cursor:pointer}
 .inst .ib{margin-top:10px;width:100%;padding:12px;background:#3DDC84;color:#111;border:0;font:700 15px "IBM Plex Mono",monospace;text-transform:uppercase;cursor:pointer}
 .ico{display:inline-block;width:18px;height:18px;vertical-align:-3px}
+.inst{margin:16px 16px 0;padding:14px 16px;background:#111;color:#F4F4F4;font-size:14px;line-height:1.45;position:relative}
+.inst h3{font-family:Anton,sans-serif;font-weight:400;font-size:22px;letter-spacing:.02em;text-transform:uppercase;margin:0 26px 8px 0;color:#F2C744}
+.inst ol{margin:0;padding-left:20px}.inst li{margin:4px 0}.inst b{color:#fff}
+.inst .x{position:absolute;top:8px;right:10px;background:none;border:0;color:#F4F4F4;font-size:22px;line-height:1;cursor:pointer}
+.inst .ib{margin-top:10px;width:100%;padding:12px;background:#3DDC84;color:#111;border:0;font:700 15px "IBM Plex Mono",monospace;text-transform:uppercase;cursor:pointer}
+.ico{display:inline-block;width:18px;height:18px;vertical-align:-3px}
 </style>
 <style>
 :root{color-scheme:light dark;
@@ -178,6 +184,7 @@ footer p{margin:0 0 6px}
       <div class="row">
         <button class="btn" type="button" id="again">Nog een</button>
         <button class="btn g fav" type="button" id="fav" aria-pressed="false" aria-label="Bewaar deze quote">♡</button>
+        <button class="btn g" type="button" id="share">Deel</button>
       </div>
     </article>
     <button class="back" type="button" id="back">Ander moment</button>
@@ -348,6 +355,12 @@ function dagQuote(){
   $("dagq").textContent=d.q; $("daga").textContent=[d.a,d.l==="B"?"bonus track B"+d.n:"#"+d.n+(d.pg?", p. "+d.pg:"")].filter(Boolean).join(" · ");
   $("dag").onclick=()=>go(MM.get(d.m)||MOM[0],null,d);
 }
+$("share").addEventListener("click",async()=>{ if(!cur) return; const d=cur.d;
+  const url=location.hostname.endsWith("github.io")?location.origin+location.pathname:"https://mriemslag.github.io/Peptalk/";
+  const txt=`"${d.q}"${d.a?" ("+d.a+")":""}\n\nUit Alles is een remix, ${d.l==="B"?"bonus track B"+d.n:"#"+d.n+(d.pg?", p. "+d.pg:"")}. Haal je eigen pep talk:`;
+  try{ if(navigator.share){ await navigator.share({text:txt,url}); return; } }catch(e){ if(e.name==="AbortError") return; }
+  location.href="https://wa.me/?text="+encodeURIComponent(txt+" "+url);
+});
 renderHome(); dagQuote();
 }
 </script>
