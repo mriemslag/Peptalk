@@ -119,6 +119,12 @@
 .inst .x{position:absolute;top:8px;right:10px;background:none;border:0;color:#F4F4F4;font-size:22px;line-height:1;cursor:pointer}
 .inst .ib{margin-top:10px;width:100%;padding:12px;background:#3DDC84;color:#111;border:0;font:700 15px "IBM Plex Mono",monospace;text-transform:uppercase;cursor:pointer}
 .ico{display:inline-block;width:18px;height:18px;vertical-align:-3px}
+.inst{margin:16px 16px 0;padding:14px 16px;background:#111;color:#F4F4F4;font-size:14px;line-height:1.45;position:relative}
+.inst h3{font-family:Anton,sans-serif;font-weight:400;font-size:22px;letter-spacing:.02em;text-transform:uppercase;margin:0 26px 8px 0;color:#F2C744}
+.inst ol{margin:0;padding-left:20px}.inst li{margin:4px 0}.inst b{color:#fff}
+.inst .x{position:absolute;top:8px;right:10px;background:none;border:0;color:#F4F4F4;font-size:22px;line-height:1;cursor:pointer}
+.inst .ib{margin-top:10px;width:100%;padding:12px;background:#3DDC84;color:#111;border:0;font:700 15px "IBM Plex Mono",monospace;text-transform:uppercase;cursor:pointer}
+.ico{display:inline-block;width:18px;height:18px;vertical-align:-3px}
 </style>
 <style>
 :root{color-scheme:dark;
@@ -212,8 +218,6 @@ input[type=text]{flex:1;font-size:16px;padding:12px;border:1.5px solid var(--lin
 #hits{margin-top:10px}#hits .li{grid-template-columns:1fr;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--soft);color:inherit;cursor:pointer;font:inherit}
 .li small{display:block;font-size:12px;color:var(--muted);margin-top:4px}
 .kc{margin-top:30px}
-.kaft{background:#111!important;color:#F2EEE6}.kaft .rule{border-color:#F2EEE6}
-.kaft .disc{box-shadow:0 0 0 2px #2C2C2C,0 6px 18px rgba(0,0,0,.5)}
 .kb,#tracksC .tt{color:#3355FF}
 .kd,#tracksD .tt{color:#F869B3}
 .dag .dq{color:#F2C744}
@@ -249,7 +253,7 @@ footer details[open] summary{margin-bottom:8px}
     <div class="hero">
       <div>
         <h1>Pep<br>talk</h1>
-        <p class="sub">Voor als je er even doorheen zit. <span id="cnt">295</span> quotes uit Alles is een remix en de bonus tracks.</p>
+        <p class="sub">Voor als je er even doorheen zit. <span id="cnt">295</span> quotes uit Alles is een remix en lijst B, de bonus tracks.</p>
       </div>
       <div class="disc" id="disc" aria-hidden="true"><i>ALLES IS<br>EEN REMIX</i><span class="st">50</span></div>
     </div>
@@ -265,7 +269,7 @@ footer details[open] summary{margin-bottom:8px}
     <p class="hint">Uit de kratten finance, ondernemen, beleggen, short en value. Geen troost, wel scherpte.</p>
     <ol class="tracks" id="tracksC"></ol>
     <h2 class="kc kd">Kant C, De toegift</h2>
-    <p class="hint">Next gen, muziek en memes, met dezelfde links als de QR-codes in het boek. En alle quotes met een hartje.</p>
+    <p class="hint">Next gen, muziek en memes, met dezelfde links als de QR-codes in het boek. Plus alle quotes met een hartje.</p>
     <ol class="tracks" id="tracksD"></ol>
     <button class="dag" type="button" id="dag"><span class="dk">Quote van de dag, <span id="dagd"></span></span><span class="dq" id="dagq"></span><span class="da" id="daga"></span></button>
     <form id="own" autocomplete="off">
@@ -315,8 +319,8 @@ footer details[open] summary{margin-bottom:8px}
 
   <footer><details><summary>Over deze app en installeren</summary>
     <p>Elke quote staat in Alles is een remix (eerste persing, december 2026) of in lijst B, de bonus tracks. Het nummer is het nummer in het boek; B-nummers zijn bonus tracks. ♥ is een favoriet van Menno.</p>
-    <p>De selectie is gemaakt met Claude: uit 2.259 quotes de 295 die opbeuren, plus quotes voor kant C, uit de kratten sport, finance, ondernemen, beleggen, short, value en next gen, 51 muziek- en memequotes voor kant D en de overige favorieten met een hartje. De knop bij kant D opent dezelfde link als de QR-code in het boek. Typ je een boeknummer of een paar woorden, dan zoekt de app in het hele boek en lijst B. Ben je ingelogd bij Claude, dan schrijft Claude de pep talk ter plekke. Anders krijg je de pep talk die erbij hoort. Je favorieten blijven op dit toestel.</p>
-    <p>Op je beginscherm: iPhone, deelknop in Safari en Zet op beginscherm. Android, menu in Chrome en Toevoegen aan startscherm.</p>
+    <p>De selectie is gemaakt met Claude, uit de 2.259 quotes in het boek en lijst B, en volgt de indeling van het boek. Kant A, De leven: quotes die opbeuren, per moment. Kant B, De handel: finance, ondernemen, beleggen, short en value. Kant C, De toegift: next gen, muziek en memes, en alle favorieten met een hartje. Bij muziek en memes opent de knop dezelfde link als de QR-code in het boek. Zoek je op een nummer of een paar woorden, dan zoekt de app in het hele boek en lijst B. Bij elke quote hoort een pep talk en één ding om nu te doen. Je favorieten blijven op dit toestel, en de app werkt ook zonder internet.</p>
+    <p>Op je beginscherm: iPhone, open de link in Safari, tik op de deelknop en kies Zet op beginscherm (een installeerknop staat Apple niet toe). Android, menu in Chrome en App installeren.</p>
   </details></footer>
 </div>
 <script>
