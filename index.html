@@ -143,6 +143,12 @@
 .inst .x{position:absolute;top:8px;right:10px;background:none;border:0;color:#F4F4F4;font-size:22px;line-height:1;cursor:pointer}
 .inst .ib{margin-top:10px;width:100%;padding:12px;background:#3DDC84;color:#111;border:0;font:700 15px "IBM Plex Mono",monospace;text-transform:uppercase;cursor:pointer}
 .ico{display:inline-block;width:18px;height:18px;vertical-align:-3px}
+.inst{margin:16px 16px 0;padding:14px 16px;background:#111;color:#F4F4F4;font-size:14px;line-height:1.45;position:relative}
+.inst h3{font-family:Anton,sans-serif;font-weight:400;font-size:22px;letter-spacing:.02em;text-transform:uppercase;margin:0 26px 8px 0;color:#F2C744}
+.inst ol{margin:0;padding-left:20px}.inst li{margin:4px 0}.inst b{color:#fff}
+.inst .x{position:absolute;top:8px;right:10px;background:none;border:0;color:#F4F4F4;font-size:22px;line-height:1;cursor:pointer}
+.inst .ib{margin-top:10px;width:100%;padding:12px;background:#3DDC84;color:#111;border:0;font:700 15px "IBM Plex Mono",monospace;text-transform:uppercase;cursor:pointer}
+.ico{display:inline-block;width:18px;height:18px;vertical-align:-3px}
 </style>
 <style>
 :root{color-scheme:dark;
@@ -372,7 +378,7 @@ const MOM=[
 ];
 const MM=new Map(MOM.map(m=>[m.id,m])), BY=new Map(DATA.map(d=>[d.id,d]));
 const APP=DATA.filter(d=>!d.z);
-const pool=m=>m.id==="VERRAS"||m.id==="BOEK"?APP:m.id==="FAV"?APP.filter(d=>d.f):m.id==="SPORT"?APP.filter(d=>d.c===4):m.id==="BUILD"?APP.filter(d=>d.c===6):m.id==="NEXT"?APP.filter(d=>d.c===10):["DEALS","INVEST","SHORT"].includes(m.id)?APP.filter(d=>d.b===m.id):APP.filter(d=>d.m===m.id);
+const pool=m=>m.id==="VERRAS"||m.id==="BOEK"?APP:m.id==="FAV"?APP.filter(d=>d.f):m.id==="SPORT"?APP.filter(d=>d.c===4):m.id==="BUILD"?APP.filter(d=>d.c===6):m.id==="NEXT"?APP.filter(d=>d.c===10):["DEALS","INVEST","SHORT"].includes(m.id)?APP.filter(d=>d.b===m.id||d.m===m.id):APP.filter(d=>d.m===m.id);
 const KEY="peptalk.remix.v1";
 let S={seen:{},saved:[]};
 try{const o=JSON.parse(localStorage.getItem(KEY)||"null"); if(o&&typeof o==="object") S=Object.assign(S,o);}catch(e){}
