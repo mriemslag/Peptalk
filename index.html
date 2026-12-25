@@ -107,6 +107,12 @@
 .inst .x{position:absolute;top:8px;right:10px;background:none;border:0;color:#F4F4F4;font-size:22px;line-height:1;cursor:pointer}
 .inst .ib{margin-top:10px;width:100%;padding:12px;background:#3DDC84;color:#111;border:0;font:700 15px "IBM Plex Mono",monospace;text-transform:uppercase;cursor:pointer}
 .ico{display:inline-block;width:18px;height:18px;vertical-align:-3px}
+.inst{margin:16px 16px 0;padding:14px 16px;background:#111;color:#F4F4F4;font-size:14px;line-height:1.45;position:relative}
+.inst h3{font-family:Anton,sans-serif;font-weight:400;font-size:22px;letter-spacing:.02em;text-transform:uppercase;margin:0 26px 8px 0;color:#F2C744}
+.inst ol{margin:0;padding-left:20px}.inst li{margin:4px 0}.inst b{color:#fff}
+.inst .x{position:absolute;top:8px;right:10px;background:none;border:0;color:#F4F4F4;font-size:22px;line-height:1;cursor:pointer}
+.inst .ib{margin-top:10px;width:100%;padding:12px;background:#3DDC84;color:#111;border:0;font:700 15px "IBM Plex Mono",monospace;text-transform:uppercase;cursor:pointer}
+.ico{display:inline-block;width:18px;height:18px;vertical-align:-3px}
 </style>
 <style>
 :root{color-scheme:dark;
@@ -200,6 +206,11 @@ input[type=text]{flex:1;font-size:16px;padding:12px;border:1.5px solid var(--lin
 #hits{margin-top:10px}#hits .li{grid-template-columns:1fr;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--soft);color:inherit;cursor:pointer;font:inherit}
 .li small{display:block;font-size:12px;color:var(--muted);margin-top:4px}
 .kc{margin-top:30px}
+.kaft{background:#111!important;color:#F2EEE6}.kaft .rule{border-color:#F2EEE6}
+.kaft .disc{box-shadow:0 0 0 2px #2C2C2C,0 6px 18px rgba(0,0,0,.5)}
+.kb,#tracksC .tt{color:#3355FF}
+.kd,#tracksD .tt{color:#F869B3}
+.dag .dq{color:#F2C744}
 .verras{display:block;width:100%;margin:22px 0 4px;font-size:18px;min-height:58px;background:var(--yellow);color:#111;border-color:var(--yellow)}
 .shot.dk{font-weight:700}
 .shot.dk .rule{border-color:var(--fg)}
@@ -244,10 +255,10 @@ footer details[open] summary{margin-bottom:8px}
     <h2>Kant A, De leven</h2>
     <p class="hint">Waar zit je doorheen? Kies een track. Je krijgt een quote uit het boek en een korte pep talk.</p>
     <ol class="tracks" id="tracks"></ol>
-    <h2 class="kc">Kant B, De handel</h2>
+    <h2 class="kc kb">Kant B, De handel</h2>
     <p class="hint">Uit de kratten finance, ondernemen, beleggen, short en value. Geen troost, wel scherpte.</p>
     <ol class="tracks" id="tracksC"></ol>
-    <h2 class="kc">Kant C, De toegift</h2>
+    <h2 class="kc kd">Kant C, De toegift</h2>
     <p class="hint">Next gen, muziek en memes, met dezelfde links als de QR-codes in het boek. En alle quotes met een hartje.</p>
     <ol class="tracks" id="tracksD"></ol>
     <button class="dag" type="button" id="dag"><span class="dk">Quote van de dag, <span id="dagd"></span></span><span class="dq" id="dagq"></span><span class="da" id="daga"></span></button>
