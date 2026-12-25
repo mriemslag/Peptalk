@@ -161,6 +161,12 @@
 .inst .x{position:absolute;top:8px;right:10px;background:none;border:0;color:#F4F4F4;font-size:22px;line-height:1;cursor:pointer}
 .inst .ib{margin-top:10px;width:100%;padding:12px;background:#3DDC84;color:#111;border:0;font:700 15px "IBM Plex Mono",monospace;text-transform:uppercase;cursor:pointer}
 .ico{display:inline-block;width:18px;height:18px;vertical-align:-3px}
+.inst{margin:16px 16px 0;padding:14px 16px;background:#111;color:#F4F4F4;font-size:14px;line-height:1.45;position:relative}
+.inst h3{font-family:Anton,sans-serif;font-weight:400;font-size:22px;letter-spacing:.02em;text-transform:uppercase;margin:0 26px 8px 0;color:#F2C744}
+.inst ol{margin:0;padding-left:20px}.inst li{margin:4px 0}.inst b{color:#fff}
+.inst .x{position:absolute;top:8px;right:10px;background:none;border:0;color:#F4F4F4;font-size:22px;line-height:1;cursor:pointer}
+.inst .ib{margin-top:10px;width:100%;padding:12px;background:#3DDC84;color:#111;border:0;font:700 15px "IBM Plex Mono",monospace;text-transform:uppercase;cursor:pointer}
+.ico{display:inline-block;width:18px;height:18px;vertical-align:-3px}
 </style>
 <style>
 :root{color-scheme:dark;
@@ -254,6 +260,7 @@ input[type=text]{flex:1;font-size:16px;padding:12px;border:1.5px solid var(--lin
 #hits{margin-top:10px}#hits .li{grid-template-columns:1fr;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--soft);color:inherit;cursor:pointer;font:inherit}
 .li small{display:block;font-size:12px;color:var(--muted);margin-top:4px}
 .kc{margin-top:30px}
+.zk{font-family:var(--an);font-weight:400;font-size:26px;line-height:1;text-transform:uppercase;margin:26px 0 4px;color:var(--yellow)}
 .tracks .st2{display:block;font-family:var(--mo);font-size:12px;line-height:1.3;text-transform:none;color:var(--muted);margin-top:3px}
 .kb,#tracksC .tt{color:#3355FF}
 .kd,#tracksD .tt{color:#F869B3}
@@ -309,9 +316,11 @@ footer details[open] summary{margin-bottom:8px}
     <p class="hint">Next gen, muziek en memes, met dezelfde links als de QR-codes in het boek. Plus alle quotes met een hartje.</p>
     <ol class="tracks" id="tracksD"></ol>
     <button class="dag" type="button" id="dag"><span class="dk">Quote van de dag, <span id="dagd"></span></span><span class="dq" id="dagq"></span><span class="da" id="daga"></span></button>
+    <h3 class="zk">Zoek jezelf op</h3>
+    <p class="hint">Typ je naam en zie welke quotes jij hebt aangedragen. Of zoek op een woord of #nummer.</p>
     <form id="own" autocomplete="off">
       <label for="ownText" hidden>Zeg het zelf</label>
-      <input id="ownText" type="text" placeholder="Zoek: woord, naam, #nummer">
+      <input id="ownText" type="text" placeholder="Je naam, een woord of #nummer">
       <button class="btn" type="submit">Go</button>
     </form>
     <p class="note" id="ownNote" hidden></p>
