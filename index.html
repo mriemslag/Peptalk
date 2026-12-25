@@ -131,6 +131,12 @@
 .inst .x{position:absolute;top:8px;right:10px;background:none;border:0;color:#F4F4F4;font-size:22px;line-height:1;cursor:pointer}
 .inst .ib{margin-top:10px;width:100%;padding:12px;background:#3DDC84;color:#111;border:0;font:700 15px "IBM Plex Mono",monospace;text-transform:uppercase;cursor:pointer}
 .ico{display:inline-block;width:18px;height:18px;vertical-align:-3px}
+.inst{margin:16px 16px 0;padding:14px 16px;background:#111;color:#F4F4F4;font-size:14px;line-height:1.45;position:relative}
+.inst h3{font-family:Anton,sans-serif;font-weight:400;font-size:22px;letter-spacing:.02em;text-transform:uppercase;margin:0 26px 8px 0;color:#F2C744}
+.inst ol{margin:0;padding-left:20px}.inst li{margin:4px 0}.inst b{color:#fff}
+.inst .x{position:absolute;top:8px;right:10px;background:none;border:0;color:#F4F4F4;font-size:22px;line-height:1;cursor:pointer}
+.inst .ib{margin-top:10px;width:100%;padding:12px;background:#3DDC84;color:#111;border:0;font:700 15px "IBM Plex Mono",monospace;text-transform:uppercase;cursor:pointer}
+.ico{display:inline-block;width:18px;height:18px;vertical-align:-3px}
 </style>
 <style>
 :root{color-scheme:dark;
@@ -280,7 +286,7 @@ footer details[open] summary{margin-bottom:8px}
     <button class="dag" type="button" id="dag"><span class="dk">Quote van de dag, <span id="dagd"></span></span><span class="dq" id="dagq"></span><span class="da" id="daga"></span></button>
     <form id="own" autocomplete="off">
       <label for="ownText" hidden>Zeg het zelf</label>
-      <input id="ownText" type="text" placeholder="Zoek: woord, #nummer, of zeg het zelf">
+      <input id="ownText" type="text" placeholder="Zoek: woord, naam, #nummer">
       <button class="btn" type="submit">Go</button>
     </form>
     <p class="note" id="ownNote" hidden></p>
@@ -325,7 +331,7 @@ footer details[open] summary{margin-bottom:8px}
 
   <footer><details><summary>Over deze app en installeren</summary>
     <p>Elke quote staat in Alles is een remix (eerste persing, december 2026) of in lijst B, de bonus tracks. Het nummer is het nummer in het boek; B-nummers zijn bonus tracks. ♥ is een favoriet van Menno.</p>
-    <p>De selectie is gemaakt met Claude, uit de 2.259 quotes in het boek en lijst B, en volgt de indeling van het boek. Kant A, De leven: quotes die opbeuren, per moment. Kant B, De handel: finance, ondernemen, beleggen, short en value. Kant C, De toegift: next gen, muziek en memes, en alle favorieten met een hartje. Bij muziek en memes opent de knop dezelfde link als de QR-code in het boek. Zoek je op een nummer of een paar woorden, dan zoekt de app in het hele boek en lijst B. Bij elke quote hoort een pep talk en één ding om nu te doen. Je favorieten blijven op dit toestel, en de app werkt ook zonder internet.</p>
+    <p>De selectie is gemaakt met Claude, uit de 2.259 quotes in het boek en lijst B, en volgt de indeling van het boek. Kant A, De leven: quotes die opbeuren, per moment. Kant B, De handel: finance, ondernemen, beleggen, short en value. Kant C, De toegift: next gen, muziek en memes, en alle favorieten met een hartje. Bij muziek en memes opent de knop dezelfde link als de QR-code in het boek. Zoek je op een nummer, een naam of een paar woorden, dan zoekt de app in het hele boek en lijst B. Veeg naar links voor de volgende quote, naar rechts voor de vorige. Bij elke quote hoort een pep talk en één ding om nu te doen. Je favorieten blijven op dit toestel, en de app werkt ook zonder internet.</p>
     <p>Op je beginscherm: iPhone, open de link in Safari, tik op de deelknop en kies Zet op beginscherm (een installeerknop staat Apple niet toe). Android, menu in Chrome en App installeren.</p>
   </details></footer>
 </div>
@@ -475,6 +481,11 @@ function renderSaved(){
     b.append(q,s); r.append(i,b); L.append(r); });
 }
 $("verras").addEventListener("click",()=>{hist=[]; go(MM.get("VERRAS"));});
+(()=>{ let x0=null,y0=0; const el=$("shot");
+  el.addEventListener("touchstart",e=>{ const t=e.touches[0]; x0=t.clientX; y0=t.clientY; },{passive:true});
+  el.addEventListener("touchend",e=>{ if(x0===null) return; const t=e.changedTouches[0], dx=t.clientX-x0, dy=t.clientY-y0; x0=null;
+    if(Math.abs(dx)<70||Math.abs(dy)>Math.abs(dx)*.6) return;
+    if(dx<0) $("again").click(); else if(!$("prev").hidden) $("prev").click(); },{passive:true}); })();
 $("again").addEventListener("click",()=>{ if(!cur) return; hist.push(cur); if(hist.length>30) hist.shift(); go(cur.m,cur.own); });
 $("prev").addEventListener("click",()=>{ const p=hist.pop(); if(p) go(p.m,p.own,p.d); });
 $("back").addEventListener("click",()=>{ctl?.abort(); renderHome(); show("home");});
@@ -495,12 +506,13 @@ $("own").addEventListener("submit",e=>{e.preventDefault(); const t=$("ownText").
   if(H.length>1){ showHits(t,H); return; }
   goOwn(t); });
 const nrm=x=>x.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9 ]+/g," ");
-function zoek(t){ const w=nrm(t).split(/\s+/).filter(x=>x.length>=4); if(!w.length) return [];
+const STOP=new Set("de het een en van in op te is dat die met voor aan als bij of the and for you your are was not but".split(" "));
+function zoek(t){ const w=nrm(t).split(/\s+/).filter(x=>x.length>=3&&!STOP.has(x)); if(!w.length) return [];
   const need=Math.max(1,Math.ceil(w.length*.6));
-  return DATA.map(d=>{ const h=" "+nrm(d.q+" "+(d.a||""))+" "; return [d,w.filter(x=>h.includes(x)).length]; })
-    .filter(([,n])=>n>=need).sort((a,b)=>b[1]-a[1]).slice(0,20).map(([d])=>d); }
+  return DATA.map(d=>{ const h=" "+nrm(d.q+" "+(d.a||"")+" "+(d.h||""))+" "; return [d,w.filter(x=>h.includes(" "+x)).length+(d.z?0:.1)]; })
+    .filter(([,n])=>n>=need).sort((a,b)=>b[1]-a[1]).slice(0,60).map(([d])=>d); }
 function showHits(t,H){ const L=$("hits"); L.replaceChildren();
-  const k=document.createElement("p"); k.className="note"; k.textContent=`${H.length===20?"Eerste 20":H.length} quotes met "${t}". Tik om te openen.`; L.append(k);
+  const k=document.createElement("p"); k.className="note"; k.textContent=`${H.length===60?"Eerste 60":H.length} quotes met "${t}". Tik om te openen.`; L.append(k);
   for(const d of H){ const b=document.createElement("button"); b.type="button"; b.className="li";
     const q=document.createElement("q"); q.textContent=d.q; const sm=document.createElement("small"); sm.textContent=[d.a,d.l==="B"?"B"+d.n:"#"+d.n].filter(Boolean).join(" · ");
     b.append(q,sm); b.addEventListener("click",()=>{ hist=[]; L.hidden=true; go(MM.get(d.m)||MM.get("VERRAS"),null,d); }); L.append(b); }
