@@ -179,6 +179,12 @@
 .inst .x{position:absolute;top:8px;right:10px;background:none;border:0;color:#F4F4F4;font-size:22px;line-height:1;cursor:pointer}
 .inst .ib{margin-top:10px;width:100%;padding:12px;background:#3DDC84;color:#111;border:0;font:700 15px "IBM Plex Mono",monospace;text-transform:uppercase;cursor:pointer}
 .ico{display:inline-block;width:18px;height:18px;vertical-align:-3px}
+.inst{margin:16px 16px 0;padding:14px 16px;background:#111;color:#F4F4F4;font-size:14px;line-height:1.45;position:relative}
+.inst h3{font-family:Anton,sans-serif;font-weight:400;font-size:22px;letter-spacing:.02em;text-transform:uppercase;margin:0 26px 8px 0;color:#F2C744}
+.inst ol{margin:0;padding-left:20px}.inst li{margin:4px 0}.inst b{color:#fff}
+.inst .x{position:absolute;top:8px;right:10px;background:none;border:0;color:#F4F4F4;font-size:22px;line-height:1;cursor:pointer}
+.inst .ib{margin-top:10px;width:100%;padding:12px;background:#3DDC84;color:#111;border:0;font:700 15px "IBM Plex Mono",monospace;text-transform:uppercase;cursor:pointer}
+.ico{display:inline-block;width:18px;height:18px;vertical-align:-3px}
 </style>
 <style>
 :root{color-scheme:dark;
@@ -378,7 +384,7 @@ footer details[open] summary{margin-bottom:8px}
   <footer><details><summary>Over deze app en installeren</summary>
     <p>Elke quote staat in Alles is een remix (eerste persing, december 2026) of in lijst B, de bonus tracks. Het nummer is het nummer in het boek; B-nummers zijn bonus tracks. ♥ is een favoriet van Menno.</p>
     <p>De selectie is gemaakt met Claude, uit de 2.259 quotes in het boek en lijst B, en volgt de indeling van het boek. Kant A, De leven: quotes die opbeuren, per moment. Kant B, De handel: finance, ondernemen, beleggen, short en value. Kant C, De toegift: next gen, muziek en memes, en alle favorieten met een hartje. Bij muziek en memes opent de knop dezelfde link als de QR-code in het boek. Zoek je op een nummer, een naam of een paar woorden, dan zoekt de app in het hele boek en lijst B. Veeg naar links voor de volgende quote, naar rechts voor de vorige. Bij elke quote hoort een pep talk en één ding om nu te doen. Je favorieten blijven op dit toestel, en de app werkt ook zonder internet.</p>
-    <p>Op je beginscherm: iPhone, open de link in Safari, tik op de deelknop en kies Zet op beginscherm (een installeerknop staat Apple niet toe). Android, menu in Chrome en App installeren.</p>
+    <p>Op je beginscherm: iPhone, open de link in Safari of Chrome, tik op de deelknop (vierkantje met pijltje omhoog), Toon meer en Zet op beginscherm (een installeerknop staat Apple niet toe). Android, menu in Chrome en App installeren.</p>
   </details></footer>
 </div>
 <script>
@@ -615,8 +621,8 @@ const inapp=/FBAN|FBAV|Instagram|WhatsApp|Line\/|GSA\//.test(ua)||(ios&&!/Safari
 const B=document.getElementById("instb"), box=document.getElementById("inst");
 const share='<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v8h14v-8"/></svg>';
 let h="";
-if(ios&&inapp) h='<p style="margin:0 0 8px">Een iPhone heeft geen installeerknop voor web-apps, dat staat Apple niet toe. Het gaat via Safari, in een paar tikken.</p><ol><li>Je zit nu in WhatsApp of een andere app.</li><li>Tik op <b>&middot;&middot;&middot;</b> of het kompas en kies <b>Open in Safari</b>.</li><li>Daarna zie je hier de volgende stappen.</li></ol>';
-else if(ios) h='<p style="margin:0 0 8px">Een iPhone heeft geen installeerknop voor web-apps, dat staat Apple niet toe. Het gaat via Safari, in een paar tikken.</p><ol><li>Tik op de deelknop '+share+' (onderin, of eerst op <b>&middot;&middot;&middot;</b>).</li><li>Scrol omlaag en tik <b>Zet op beginscherm</b>.</li><li>Tik rechtsboven op <b>Voeg toe</b>.</li></ol><p style="margin:8px 0 0">Daarna staat de plaat tussen je apps en werkt hij ook zonder internet.</p>';
+if(ios&&inapp) h='<p style="margin:0 0 8px">Een iPhone heeft geen installeerknop voor web-apps, dat staat Apple niet toe. Het gaat via Safari of Chrome, in een paar tikken.</p><ol><li>Je zit nu in WhatsApp of een andere app.</li><li>Tik op <b>&middot;&middot;&middot;</b> of het kompas en kies <b>Open in Safari</b>.</li><li>Daarna zie je hier de volgende stappen.</li></ol>';
+else if(ios) h='<p style="margin:0 0 8px">Een iPhone heeft geen installeerknop voor web-apps, dat staat Apple niet toe. Het gaat via Safari of Chrome, in een paar tikken.</p><ol><li>Tik op de deelknop '+share+', het vierkantje met pijltje omhoog (in Safari soms eerst via <b>&middot;&middot;&middot;</b>).</li><li>Tik op <b>Toon meer</b> en dan op <b>Zet op beginscherm</b>.</li><li>Tik rechtsboven op <b>Voeg toe</b>.</li></ol><p style="margin:8px 0 0">Daarna staat de plaat tussen je apps en werkt hij ook zonder internet.</p>';
 else if(and) h='<ol><li>Tik rechtsboven op de drie puntjes <b>&#8942;</b>.</li><li>Kies <b>App installeren</b> of <b>Toevoegen aan startscherm</b>.</li><li>Tik op <b>Installeren</b>.</li></ol>'+(inapp?'<p style="margin:8px 0 0">Zie je die puntjes niet? Kies eerst <b>Openen in Chrome</b>.</p>':'');
 else return;
 B.innerHTML=h; box.hidden=false;
