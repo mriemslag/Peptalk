@@ -167,6 +167,12 @@
 .inst .x{position:absolute;top:8px;right:10px;background:none;border:0;color:#F4F4F4;font-size:22px;line-height:1;cursor:pointer}
 .inst .ib{margin-top:10px;width:100%;padding:12px;background:#3DDC84;color:#111;border:0;font:700 15px "IBM Plex Mono",monospace;text-transform:uppercase;cursor:pointer}
 .ico{display:inline-block;width:18px;height:18px;vertical-align:-3px}
+.inst{margin:16px 16px 0;padding:14px 16px;background:#111;color:#F4F4F4;font-size:14px;line-height:1.45;position:relative}
+.inst h3{font-family:Anton,sans-serif;font-weight:400;font-size:22px;letter-spacing:.02em;text-transform:uppercase;margin:0 26px 8px 0;color:#F2C744}
+.inst ol{margin:0;padding-left:20px}.inst li{margin:4px 0}.inst b{color:#fff}
+.inst .x{position:absolute;top:8px;right:10px;background:none;border:0;color:#F4F4F4;font-size:22px;line-height:1;cursor:pointer}
+.inst .ib{margin-top:10px;width:100%;padding:12px;background:#3DDC84;color:#111;border:0;font:700 15px "IBM Plex Mono",monospace;text-transform:uppercase;cursor:pointer}
+.ico{display:inline-block;width:18px;height:18px;vertical-align:-3px}
 </style>
 <style>
 :root{color-scheme:dark;
@@ -385,6 +391,7 @@ const MOM=[
  {id:"BOOST",side:"A",t:"Geef me een duwtje",fb:"Je weet al wat je moet doen. Dit is het duwtje.",acts:["Begin nu, niet na de koffie.","Zet je favoriete plaat op en ga.","Plan vandaag nog het eerste stuk."]},
  {id:"LACH",side:"A",t:"Even lachen",fb:"Lachen lost niets op, maar het maakt alles een stuk lichter.",acts:["Stuur deze door naar iemand die hem nodig heeft.","Bel iemand die altijd lacht.","Zet iets op waar je altijd om moet lachen."]},
  {id:"SPORT",side:"A",t:"Sport, spel en afzien",fb:"Niemand wordt beter op de bank. Wel van een goede rustdag.",acts:["Trek je sportschoenen aan, de rest volgt vanzelf.","Doe vandaag één set meer dan de vorige keer.","Zet je volgende training nu in je agenda."]},
+ {id:"ZWAAR",side:"A",t:"Als het zwaar wordt in de sport",st:"Achter staan, verzuurd of net verloren.",ids:["A436", "A443", "A444", "A450", "A454", "A461", "A463", "A466", "A469", "A474", "A475", "A478", "A480", "A485", "A486", "A487", "A490", "A497", "A504", "A507", "A509", "A510", "A511", "A512", "A513", "A515", "A517", "A518", "A521", "A523", "A524", "A525", "A528", "A530", "A532", "A533", "A534", "B265", "B271", "B277", "B281", "B284", "B286"],fb:"Benen vol, longen leeg, achter in de stand. Dit is het stuk dat telt. Denk niet aan de finish, alleen aan de volgende meter.",acts:["Doe nog één herhaling, dan pas mag je twijfelen.","Kijk naar de volgende paal, niet naar de finish.","Adem drie keer lang uit en laat je schouders zakken.","Net verloren? Schrijf één ding op dat je volgende keer anders doet."]},
  {id:"DEALS",side:"B",t:"Finance & Deals",st:"Corporate slang. Scoor in de meeting.",fb:"Laat deze vandaag vallen in de meeting. Wijs knikken als iemand vraagt wat je bedoelt, is ook een skill.",acts:["Gebruik hem vandaag één keer en kijk wie er meeknikt.","Zoek op wat hij echt betekent, voordat iemand het vraagt.","Stuur hem naar de collega die altijd even wil sparren."]},
  {id:"BUILD",side:"B",t:"Ondernemen",fb:"Een plan is mooi, een klant is beter. Begin bij de klant.",acts:["Bel vandaag één klant en vraag wat beter kan.","Schrap één ding waar je toch niet aan toekomt.","Schrijf in één zin op waarom iemand bij jou koopt."]},
  {id:"INVEST",side:"B",t:"Inspiratie op de beurs",st:"Biases. Hou jezelf eerlijk.",fb:"Je brein wil gelijk krijgen, je portefeuille wil rendement. Raad eens wie meestal wint.",acts:["Schrijf op waarom je kocht. Klinkt het nog steeds slim?","Zoek één argument tegen je lievelingsaandeel.","Kijk een week niet naar je portefeuille. Hij redt zich wel."]},
@@ -399,7 +406,7 @@ const MOM=[
 ];
 const MM=new Map(MOM.map(m=>[m.id,m])), BY=new Map(DATA.map(d=>[d.id,d]));
 const APP=DATA.filter(d=>!d.z);
-const pool=m=>m.id==="VERRAS"||m.id==="BOEK"?APP:m.id==="FAV"?APP.filter(d=>d.f):m.id==="SPORT"?APP.filter(d=>d.c===4):m.id==="BUILD"?APP.filter(d=>d.c===6):m.id==="NEXT"?APP.filter(d=>d.c===10):["DEALS","INVEST","SHORT"].includes(m.id)?APP.filter(d=>d.b===m.id||d.m===m.id):APP.filter(d=>d.m===m.id);
+const pool=m=>m.id==="VERRAS"||m.id==="BOEK"?APP:m.id==="FAV"?APP.filter(d=>d.f):m.id==="SPORT"?APP.filter(d=>d.c===4):m.ids?APP.filter(d=>m.ids.includes(d.id)):m.id==="BUILD"?APP.filter(d=>d.c===6):m.id==="NEXT"?APP.filter(d=>d.c===10):["DEALS","INVEST","SHORT"].includes(m.id)?APP.filter(d=>d.b===m.id||d.m===m.id):APP.filter(d=>d.m===m.id);
 const KEY="peptalk.remix.v1";
 let S={seen:{},saved:[]};
 try{const o=JSON.parse(localStorage.getItem(KEY)||"null"); if(o&&typeof o==="object") S=Object.assign(S,o);}catch(e){}
